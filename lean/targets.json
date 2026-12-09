@@ -24,6 +24,30 @@
           "value": "定理 2.7(ii) 表明，至少有两个顶点的完全图的 Sombor 能量为无理数。猜想 3.8 问任意有限简单图的 Sombor 能量是否均不为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifiers include order zero, isolated vertices, edgeless graphs and the integer zero. Real symmetry also holds at these orders and the empty sum is zero.",
+        "correspondence": {
+          "conclusion": "For each graph and each integer, the real Sombor energy differs from the real value of that integer. The target proposition retains the conjecture direction.",
+          "correspondence": "The vertex labelling identifies the paper matrix with the Lean matrix up to simultaneous row and column permutation. Its spectrum and energy are preserved under that identification.",
+          "definitions": "Section 1 defines the degree-weighted Sombor matrix and the sum of the absolute values of its eigenvalues. The frozen target uses the same entry rule and energy.",
+          "hypotheses": "The source takes finite simple graphs without directions, multiple edges, weights or loops. Adjacency decidability on Fin n supplies computable branching for that same graph class.",
+          "reviewer": "site-review-YnGTzG1b9wVPwOn67LC42nDHRyFOKTU5C6_2HQ1ItlA",
+          "scope": "The correspondence covers all finite simple graphs in the paper conventions. The subject of Section 3 provides motivating examples and the four later conclusion items ask distinct questions.",
+          "source_statement": "Section 3, Conjecture 3.8 on page 13 excludes integer-valued Sombor energy, and Section 4 item 1 repeats the request to prove it or exhibit a counterexample."
+        },
+        "dependencies": "The target uses the imported Mathlib spectrum and finite graph modules. Its statement is independent of the TrureTuring solution and any external disproof.",
+        "domains": "Graphs range over SimpleGraph on Fin n for every natural n. Matrix entries and energy are real. The compared values range over all integers via the real cast.",
+        "evidence": {
+          "audit_sha256": "fc82f65155d2261b9f227e43c25edc623dc775446de554b7dac8ca6172063051",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b54544a476bc3af6679ee0919cf998e1e2ede93526a8f2773b1e9136b2e66cce"
+        },
+        "nonvacuity": "Finite simple graphs occur at positive orders and include graphs with edges. The pinned disproof uses a connected ten-vertex graph and the compared integer 48.",
+        "preparer": "site-publication-d59d68698e7fa5aceca06e7976f849b391e00626",
+        "reviewer": "site-review-YnGTzG1b9wVPwOn67LC42nDHRyFOKTU5C6_2HQ1ItlA",
+        "source_sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23",
+        "target_digest": "55c31a8d93ebead82e71d93f7fe3078533c2aafbd546f63ef868983dc7ba2ad4"
+      },
       "source": {
         "authors": [
           "Nima Ghanbari"
@@ -34,7 +58,7 @@
         "revision": "d59d68698e7fa5aceca06e7976f849b391e00626",
         "sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55c31a8d93ebead82e71d93f7fe3078533c2aafbd546f63ef868983dc7ba2ad4"
     }
   }
