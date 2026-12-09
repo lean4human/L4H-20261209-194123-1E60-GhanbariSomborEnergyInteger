@@ -26,6 +26,28 @@ $$
 \operatorname{En}_{\mathrm{SO}}(G)=\sum_{i=1}^{n}|\rho_i|.
 $$
 
+## Source attribution
+
+Authors: Nima Ghanbari
+
+Location: Page 13, §3, Conjecture 3.8, restated as the first item of §4. The graph conventions and Sombor definitions are in §1, pp. 1–2.
+
+Ghanbari posed Conjecture 3.8 in the 2021 preprint, using the Sombor matrix and energy attributed in §1 to Ivan Gutman. The TrureTuring team’s cited Lean declaration refutes the conjecture with three four-cycles sharing a single vertex. The resulting connected bipartite simple graph has Sombor energy 48.
+
+Previous manuscript commit: `f0acf41ab8f77d1c45b68bef33831229914109ea`
+
+## 中文题面
+
+证明或否证下列断言。对每个有限简单图 $G$ 和每个整数 $z\in\mathbb{Z}$，图 $G$ 的 Sombor 能量均满足 $\operatorname{En}_{\mathrm{SO}}(G)\ne z$。
+
+## Mathematical value
+
+Theorem 2.7(ii) gives irrational Sombor energy for complete graphs on at least two vertices. Conjecture 3.8 asks whether the Sombor energy of every finite simple graph is noninteger.
+
+## 中文价值说明
+
+定理 2.7(ii) 表明，至少有两个顶点的完全图的 Sombor 能量为无理数。猜想 3.8 问任意有限简单图的 Sombor 能量是否均不为整数。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
