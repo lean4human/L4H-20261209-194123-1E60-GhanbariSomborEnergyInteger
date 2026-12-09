@@ -16,12 +16,12 @@
         "en": {
           "statement": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its Sombor energy satisfies $\\operatorname{En}_{\\mathrm{SO}}(G)\\ne z$.",
           "title": "Ghanbari’s integer Sombor energy conjecture (Conjecture 3.8)",
-          "value": "Theorem 2.7(ii) gives irrational Sombor energy for complete graphs on at least two vertices. The conjecture asks whether this extends to all finite simple graphs."
+          "value": "Theorem 2.7(ii) gives irrational Sombor energy for complete graphs on at least two vertices. Conjecture 3.8 asks whether the Sombor energy of every finite simple graph is noninteger."
         },
         "zh": {
           "statement": "证明或否证下列断言。对每个有限简单图 $G$ 和每个整数 $z\\in\\mathbb{Z}$，图 $G$ 的 Sombor 能量均满足 $\\operatorname{En}_{\\mathrm{SO}}(G)\\ne z$。",
           "title": "Ghanbari 的整数 Sombor 能量猜想（猜想 3.8）",
-          "value": "定理 2.7(ii) 表明，至少有两个顶点的完全图的 Sombor 能量为无理数。该猜想问这一性质能否推广到所有有限简单图。"
+          "value": "定理 2.7(ii) 表明，至少有两个顶点的完全图的 Sombor 能量为无理数。猜想 3.8 问任意有限简单图的 Sombor 能量是否均不为整数。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "Page 13, §3, Conjecture 3.8, restated as the first item of §4. The graph conventions and Sombor definitions are in §1, pp. 1–2.",
         "path": "README.md",
         "prior_credit": "Ghanbari posed Conjecture 3.8 in the 2021 preprint, using the Sombor matrix and energy attributed in §1 to Ivan Gutman. The TrureTuring team’s cited Lean declaration refutes the conjecture with three four-cycles sharing a single vertex. The resulting connected bipartite simple graph has Sombor energy 48.",
-        "revision": "f0acf41ab8f77d1c45b68bef33831229914109ea",
-        "sha256": "2c54f19800dc11abb46de296359a60905975fc3580c7ffd969ca1bf307820cb5"
+        "revision": "d59d68698e7fa5aceca06e7976f849b391e00626",
+        "sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23"
       },
       "state": "preparing",
       "target_digest": "55c31a8d93ebead82e71d93f7fe3078533c2aafbd546f63ef868983dc7ba2ad4"
