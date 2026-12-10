@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper's graph conventions give no bound on the number of vertices and impose no connectedness, regularity or incident-edge condition. The Lean binder includes order zero and graphs with isolated vertices.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The graph binder scopes the Sombor energy condition over the full source class. Relabelling preserves degrees and simultaneously permutes the matrix rows and columns, preserving its spectrum.",
+      "definitions": "A finite graph can be relabelled on Fin n by a vertex bijection. Adjacency is a symmetric irreflexive predicate, so there are no directions, parallel edges, given edge weights or loops.",
+      "dependencies": "Mathlib's finite simple graph definitions supply adjacency, its symmetry and vertex degrees. The later energy formula uses the same graph and vertex count.",
+      "hypotheses": "Decidability allows the adjacency branch and the finite degree computation. It is available for any such finite graph and imposes no extra graph-theoretic condition.",
+      "nonvacuity": "Simple graphs exist at positive orders, including a single vertex. The fixed ten-vertex connected witness also belongs to the quantified class.",
+      "quantifiers": "The source ranges over all finite simple graphs. Lean ranges over every natural vertex count and every simple graph on the corresponding finite labelled vertex set.",
+      "scope_and_credit": "Section 1 of Ghanbari's arXiv v1 gives the graph convention for the whole paper. The examples involving regular graphs in Section 3 do not restrict Conjecture 3.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A simple graph has no self-loops, so all diagonal entries are zero. Isolated vertices give zero rows and columns in this same piecewise definition.",
+      "clause": "sombor-matrix",
+      "conclusion": "The rule defines the Sombor matrix on the graph's vertex set. Symmetry of adjacency and the sum of degree squares makes it real symmetric, which the target expresses by Hermitian symmetry.",
+      "definitions": "At an adjacent pair the entry is the real square root of the sum of the squared endpoint degrees. Every non-adjacent pair has entry zero, as in the paper's piecewise rule.",
+      "dependencies": "The definition uses Mathlib's SimpleGraph.degree, adjacency and Real.sqrt. The Hermitian proof uses adjacency symmetry and commutativity of addition.",
+      "hypotheses": "Each degree counts adjacent vertices in the finite simple graph. Adjacency is decidable in Lean, so the two branches give a real entry for every pair of indices.",
+      "nonvacuity": "The adjacent branch applies to every actual edge. On a nonedge the other branch applies, including all entries of the matrix of a graph with no edges.",
+      "quantifiers": "For each graph, the entry rule applies at every pair of labelled vertices i and j. This includes diagonal entries as well as both orders of each off-diagonal pair.",
+      "scope_and_credit": "Section 1 attributes the Sombor matrix definition to Gutman. The Lean entry weights encode that definition for the unweighted input graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues have zero contribution. For the empty vertex set the energy is the empty sum, and a zero matrix at positive order also has energy zero.",
+      "clause": "sombor-energy",
+      "conclusion": "The Lean sum over Fin n is the same real scalar as the sum over i from 1 through n in the source. The integer comparison uses this scalar.",
+      "definitions": "The Sombor energy is the sum of the absolute values of the real Sombor matrix eigenvalues, counted with multiplicity. The tuple order does not affect the sum.",
+      "dependencies": "Mathlib's Hermitian spectrum supplies the real eigenvalues with multiplicity. The Fin n sum and real absolute value express the source formula.",
+      "hypotheses": "The matrix is real symmetric by its entry rule. The target derives hA internally, which justifies the real spectrum used in the definition.",
+      "nonvacuity": "The finite sum is defined for every spectrum in the graph domain. It includes the spectra of both graphs with edges and graphs with no edges.",
+      "quantifiers": "Every eigenvalue indexed by the vertex set contributes one summand, so an eigenvalue that occurs several times contributes once for each occurrence.",
+      "scope_and_credit": "Section 1 defines the Sombor spectrum and attributes the energy to Gutman. The energy in Conjecture 3.8 uses this Sombor spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes z equal to zero. In particular, an edgeless graph on one vertex is in the source class and the frozen matrix formula gives it energy zero.",
+      "clause": "integer-exclusion",
+      "conclusion": "The target asserts the conjecture in its original direction, namely integer exclusion. The frozen submission route accepts a proof of that proposition or a proof of its negation.",
+      "definitions": "An integer value means equality of the real energy and the real image of some z in the integers. The cast z to the real numbers expresses that comparison.",
+      "dependencies": "The comparison uses the earlier degree-weighted matrix, its real spectrum and the inclusion of integers into the real numbers. The upstream negation is a separate proof submission.",
+      "hypotheses": "The graph has only the standing finite simple graph conventions and the specified matrix and energy. The source places no positivity condition on the compared integer.",
+      "nonvacuity": "The domain contains finite graphs with edges as well as edgeless graphs. The recorded upstream result uses a connected ten-vertex graph with an integer energy of 48.",
+      "quantifiers": "The source's nonexistence of a graph with integer-valued energy means that every graph's real energy differs from every integer. Lean has both universal binders.",
+      "scope_and_credit": "Ghanbari posed Conjecture 3.8 on page 13 of arXiv v1 and repeated the request in Section 4 item 1. TrureTuring supplies the later Lean disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b54544a476bc3af6679ee0919cf998e1e2ede93526a8f2773b1e9136b2e66cce",
+  "repository": "lean4human/L4H-20261209-194123-1E60-GhanbariSomborEnergyInteger",
+  "reviewer_operation": "site-review-YnGTzG1b9wVPwOn67LC42nDHRyFOKTU5C6_2HQ1ItlA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the entire conjecture and its restatement, including the finite simple graph conventions, the degree-weighted symmetric matrix, the full eigenvalue sum and the universal exclusion of integers. The four other research questions in Section 4 have separate subjects.",
+  "source_digest": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite undirected simple graph with vertices $v_1,\\ldots,v_n$. Its edges are unweighted.",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d_i$ be the degree of $v_i$, and write $v_i\\sim v_j$ for adjacency. The Sombor matrix $A_{\\mathrm{SO}}(G)$ is the real symmetric matrix with entries\n\n$$\n(A_{\\mathrm{SO}}(G))_{ij} =\n\\begin{cases}\n\\sqrt{d_i^2+d_j^2} & \\text{if } v_i\\sim v_j,\\\\\n0 & \\text{otherwise}.\n\\end{cases}\n$$",
+      "id": "sombor-matrix",
+      "lean_fragment": "fun i j =>\n    if G.Adj i j then Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\rho_1,\\ldots,\\rho_n$ be its eigenvalues, counted with multiplicity. The Sombor energy is\n\n$$\n\\operatorname{En}_{\\mathrm{SO}}(G)=\\sum_{i=1}^{n}|\\rho_i|.\n$$",
+      "id": "sombor-energy",
+      "lean_fragment": "let hA : (GhanbariConjecture38.somborMatrix G).IsHermitian := by\n      apply Matrix.IsHermitian.ext\n      intro i j\n      simp only [GhanbariConjecture38.somborMatrix, star_trivial, G.adj_comm, add_comm]\n    ∀ z : ℤ, (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its Sombor energy satisfies $\\operatorname{En}_{\\mathrm{SO}}(G)\\ne z$.",
+      "id": "integer-exclusion",
+      "lean_fragment": "∀ z : ℤ, (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d59d68698e7fa5aceca06e7976f849b391e00626",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the original assertion for all finite simple graphs. The fixed upstream declaration supplies the negation using a connected ten-vertex graph of Sombor energy 48.",
+      "credit": "Nima Ghanbari posed Conjecture 3.8 in arXiv:2108.08552v1 and attributes the Sombor matrix and energy to Ivan Gutman. The cited Lean refutation is by the TrureTuring team.",
+      "motivation": "Theorem 2.7(ii) gives irrational Sombor energy for complete graphs on at least two vertices. Conjecture 3.8 asks whether the Sombor energy of every finite simple graph is noninteger.",
+      "statement": "Prove or refute the assertion that for every finite simple graph $G$ and every integer $z\\in\\mathbb{Z}$, its Sombor energy satisfies $\\operatorname{En}_{\\mathrm{SO}}(G)\\ne z$.",
+      "title": "Ghanbari’s integer Sombor energy conjecture (Conjecture 3.8)"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画任意有限简单图上原猜想的断言。固定上游声明以一张 Sombor 能量为 48 的十顶点连通图给出该目标的否定。",
+      "credit": "Nima Ghanbari 在 arXiv:2108.08552v1 提出猜想 3.8，并将 Sombor 矩阵与能量的定义归于 Ivan Gutman。所引 Lean 否证由 TrureTuring 团队给出。",
+      "motivation": "定理 2.7(ii) 表明，至少有两个顶点的完全图的 Sombor 能量为无理数。猜想 3.8 问任意有限简单图的 Sombor 能量是否均不为整数。",
+      "statement": "证明或否证下列断言。对每个有限简单图 $G$ 和每个整数 $z\\in\\mathbb{Z}$，图 $G$ 的 Sombor 能量均满足 $\\operatorname{En}_{\\mathrm{SO}}(G)\\ne z$。",
+      "title": "Ghanbari 的整数 Sombor 能量猜想（猜想 3.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194123-1E60-GhanbariSomborEnergyInteger",
+  "review_scope": {
+    "boundary_cases": "The quantifiers include order zero, isolated vertices, edgeless graphs and the integer zero. Real symmetry also holds at these orders and the empty sum is zero.",
+    "correspondence": {
+      "conclusion": "For each graph and each integer, the real Sombor energy differs from the real value of that integer. The target proposition retains the conjecture direction.",
+      "correspondence": "The vertex labelling identifies the paper matrix with the Lean matrix up to simultaneous row and column permutation. Its spectrum and energy are preserved under that identification.",
+      "definitions": "Section 1 defines the degree-weighted Sombor matrix and the sum of the absolute values of its eigenvalues. The frozen target uses the same entry rule and energy.",
+      "hypotheses": "The source takes finite simple graphs without directions, multiple edges, weights or loops. Adjacency decidability on Fin n supplies computable branching for that same graph class.",
+      "reviewer": "site-review-YnGTzG1b9wVPwOn67LC42nDHRyFOKTU5C6_2HQ1ItlA",
+      "scope": "The correspondence covers all finite simple graphs in the paper conventions. The subject of Section 3 provides motivating examples and the four later conclusion items ask distinct questions.",
+      "source_statement": "Section 3, Conjecture 3.8 on page 13 excludes integer-valued Sombor energy, and Section 4 item 1 repeats the request to prove it or exhibit a counterexample."
+    },
+    "dependencies": "The target uses the imported Mathlib spectrum and finite graph modules. Its statement is independent of the TrureTuring solution and any external disproof.",
+    "domains": "Graphs range over SimpleGraph on Fin n for every natural n. Matrix entries and energy are real. The compared values range over all integers via the real cast.",
+    "nonvacuity": "Finite simple graphs occur at positive orders and include graphs with edges. The pinned disproof uses a connected ten-vertex graph and the compared integer 48.",
+    "preparer": "site-publication-d59d68698e7fa5aceca06e7976f849b391e00626",
+    "reviewer": "site-review-YnGTzG1b9wVPwOn67LC42nDHRyFOKTU5C6_2HQ1ItlA",
+    "source_sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23",
+    "target_digest": "55c31a8d93ebead82e71d93f7fe3078533c2aafbd546f63ef868983dc7ba2ad4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nima Ghanbari"
+    ],
+    "locator": "Page 13, §3, Conjecture 3.8, restated as the first item of §4. The graph conventions and Sombor definitions are in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Ghanbari posed Conjecture 3.8 in the 2021 preprint, using the Sombor matrix and energy attributed in §1 to Ivan Gutman. The TrureTuring team’s cited Lean declaration refutes the conjecture with three four-cycles sharing a single vertex. The resulting connected bipartite simple graph has Sombor energy 48.",
+    "revision": "d59d68698e7fa5aceca06e7976f849b391e00626",
+    "sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23"
+  },
+  "source_digest": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23",
+  "sources": {
+    "README.md": {
+      "sha256": "3c03d9b48cf1f02f82c053354b353923c47ca165fa7e0e8ce2227ab93a37fc23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\nopen Matrix Finset\n\n/-- The Sombor matrix of a finite simple graph. -/\nnoncomputable def GhanbariConjecture38.somborMatrix {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] : Matrix (Fin n) (Fin n) ℝ :=\n  fun i j =>\n    if G.Adj i j then Real.sqrt ((G.degree i : ℝ) ^ 2 + (G.degree j : ℝ) ^ 2) else 0\n\n/-- Ghanbari's Conjecture 3.8 in arXiv:2108.08552v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    let hA : (GhanbariConjecture38.somborMatrix G).IsHermitian := by\n      apply Matrix.IsHermitian.ext\n      intro i j\n      simp only [GhanbariConjecture38.somborMatrix, star_trivial, G.adj_comm, add_comm]\n    ∀ z : ℤ, (∑ i, |hA.eigenvalues i|) ≠ (z : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "55c31a8d93ebead82e71d93f7fe3078533c2aafbd546f63ef868983dc7ba2ad4"
+  },
+  "target_id": "proposition"
+}
